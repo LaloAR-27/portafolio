@@ -1,0 +1,12 @@
+# Fotos originales sin procesar (la web usa assets/perfil.jpg)
+IMG_*.jpg
+
+# Archivos temporales
+_*.png
+_*.html
+*.tmp
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eduardo Andias — Portafolio | Ingeniería en Informática</title>
+  <meta name="description" content="Portafolio de Eduardo Andias, estudiante de Ingeniería en Informática en INACAP, en búsqueda de práctica profesional y oportunidades laborales en TI.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>👨‍💻</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+
+  <!-- ===== Pantalla de carga ===== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__curtain preloader__curtain--3"></div>
+    <div class="preloader__curtain preloader__curtain--2"></div>
+    <div class="preloader__curtain preloader__curtain--1"></div>
+    <div class="preloader__content">
+      <button class="preloader__logo" id="preloaderLogo" disabled aria-label="Entrar al portafolio">
+        <span class="preloader__ea"><span class="ea-e">E</span><span class="ea-a">A</span><span class="ea-dot">.</span></span>
+        <span class="preloader__ea preloader__ea--fill" id="logoFill" aria-hidden="true"><span class="ea-e">E</span><span class="ea-a">A</span><span class="ea-dot">.</span></span>
+      </button>
+      <p class="preloader__status">
+        <span id="preloaderPercent">0%</span>
+        <span id="preloaderHint" hidden>Haz clic para entrar</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== Fondo decorativo ===== -->
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1" id="glow1"></div>
+  <div class="bg-glow bg-glow-2" id="glow2"></div>
+
+  <!-- ===== Barra de progreso de scroll ===== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar" id="navbar">
+    <nav class="navbar__inner container">
+      <a href="#inicio" class="navbar__logo"><span class="logo-e">E</span><span class="logo-a">A</span><span class="logo-dot">.</span></a>
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+        <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+        <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+        <li><a href="#formacion" class="nav-link">Formación</a></li>
+        <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      </ul>
+      <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero container" id="inicio">
+      <div class="hero__content">
+        <span class="hero__badge reveal"><span class="hero__badge-dot"></span>Disponible para trabajar</span>
+        <p class="hero__greeting reveal">👋 Hola, mi nombre es</p>
+        <h1 class="hero__name reveal">Eduardo <span class="gradient-text">Andias</span></h1>
+        <h2 class="hero__role reveal">
+          <span id="typed"></span><span class="cursor">|</span>
+        </h2>
+        <p class="hero__desc reveal">
+          Estudiante de <strong>Ingeniería en Informática</strong> en INACAP, apasionado por
+          la tecnología y el desarrollo de software. Busco activamente
+          <strong>práctica profesional o mi primera oportunidad laboral</strong> en TI,
+          con disponibilidad inmediata y muchas ganas de aportar.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#contacto" class="btn btn--primary">Contáctame</a>
+          <a href="#proyectos" class="btn btn--outline">Ver proyectos</a>
+        </div>
+        <div class="hero__social reveal">
+          <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+          <a href="mailto:lalosmile27@gmail.com" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero__photo">
+        <div class="hero__photo-ring"></div>
+        <img src="assets/perfil.jpg" alt="Foto de Eduardo Andias" loading="eager">
+      </div>
+      <a href="#sobre-mi" class="hero__scroll" aria-label="Bajar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- ===== Sobre mí ===== -->
+    <section class="section container" id="sobre-mi">
+      <h2 class="section__title reveal"><span class="section__number">01.</span> Sobre mí</h2>
+      <div class="about">
+        <div class="about__text reveal">
+          <p>
+            Soy <strong>Eduardo Andias</strong>, estudiante de <strong>Ingeniería en Informática</strong>.
+            Me apasiona el mundo del desarrollo de software: desde construir aplicaciones web
+            hasta entender cómo funcionan los sistemas por dentro.
+          </p>
+          <p>
+            Me considero una persona curiosa, autodidacta y con muchas ganas de aprender.
+            Disfruto enfrentando nuevos desafíos, trabajando en equipo y aplicando lo que
+            aprendo en proyectos reales.
+          </p>
+          <p>
+            Actualmente estoy en <strong>búsqueda activa de empleo</strong>: práctica profesional,
+            puesto junior o proyectos donde pueda aportar valor desde el primer día y seguir
+            creciendo como desarrollador. <strong>Disponibilidad inmediata</strong>, en modalidad
+            presencial o remota.
+          </p>
+        </div>
+        <div class="about__stats">
+          <div class="stat-card reveal">
+            <span class="stat-card__number" data-count="10">0</span><span class="stat-card__plus">+</span>
+            <p>Tecnologías aprendidas</p>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-card__number" data-count="5">0</span><span class="stat-card__plus">+</span>
+            <p>Proyectos académicos</p>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-card__number" data-count="100">0</span><span class="stat-card__plus">%</span>
+            <p>Ganas de aprender</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Habilidades ===== -->
+    <section class="section container" id="habilidades">
+      <h2 class="section__title reveal"><span class="section__number">02.</span> Habilidades</h2>
+      <div class="skills">
+        <div class="skill-group reveal">
+          <h3>💻 Lenguajes</h3>
+          <div class="chips">
+            <span class="chip"><img src="assets/icons/python.svg" alt="">Python</span>
+            <span class="chip"><img src="assets/icons/java.svg" alt="">Java</span>
+            <span class="chip"><img src="assets/icons/cpp.svg" alt="">C++</span>
+            <span class="chip"><img src="assets/icons/javascript.svg" alt="">JavaScript</span>
+            <span class="chip"><img src="assets/icons/sql.svg" alt="">SQL</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>🌐 Desarrollo Web</h3>
+          <div class="chips">
+            <span class="chip"><img src="assets/icons/html5.svg" alt="">HTML5</span>
+            <span class="chip"><img src="assets/icons/css3.svg" alt="">CSS3</span>
+            <span class="chip"><img src="assets/icons/javascript.svg" alt="">JavaScript</span>
+            <span class="chip">📱 Responsive Design</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>🛠️ Herramientas</h3>
+          <div class="chips">
+            <span class="chip"><img src="assets/icons/git.svg" alt="">Git &amp; GitHub</span>
+            <span class="chip"><img src="assets/icons/vscode.svg" alt="">VS Code</span>
+            <span class="chip"><img src="assets/icons/linux.svg" alt="">Linux</span>
+            <span class="chip"><img src="assets/icons/mysql.svg" alt="">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>🤝 Habilidades blandas</h3>
+          <div class="chips">
+            <span class="chip">🤝 Trabajo en equipo</span>
+            <span class="chip">🧩 Resolución de problemas</span>
+            <span class="chip">📚 Autodidacta</span>
+            <span class="chip">💬 Comunicación</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Formación ===== -->
+    <section class="section container" id="formacion">
+      <h2 class="section__title reveal"><span class="section__number">03.</span> Formación</h2>
+      <div class="timeline">
+        <div class="timeline__item reveal">
+          <div class="timeline__dot"></div>
+          <div class="timeline__card">
+            <img class="timeline__logo" src="assets/inacap.png" alt="Logo de INACAP">
+            <span class="timeline__date">Actualidad</span>
+            <h3>Ingeniería en Informática</h3>
+            <p class="timeline__place">INACAP — Universidad Tecnológica de Chile</p>
+            <p>
+              Formación en programación, estructuras de datos, bases de datos,
+              redes, sistemas operativos y desarrollo de software.
+            </p>
+          </div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__dot"></div>
+          <div class="timeline__card">
+            <span class="timeline__date">Aprendizaje continuo</span>
+            <h3>Cursos y certificaciones</h3>
+            <p class="timeline__place">Plataformas online</p>
+            <p>
+              Cursos de desarrollo web, programación y tecnologías
+              complementarias para reforzar la formación universitaria.
+            </p>
+          </div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__dot"></div>
+          <div class="timeline__card">
+            <span class="timeline__date">Completada</span>
+            <h3>Enseñanza Media</h3>
+            <p class="timeline__place">Educación secundaria</p>
+            <p>Egresado de enseñanza media con interés temprano por la tecnología y la informática.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Proyectos ===== -->
+    <section class="section container" id="proyectos">
+      <h2 class="section__title reveal"><span class="section__number">04.</span> Proyectos</h2>
+      <p class="section__subtitle reveal">Algunos de los proyectos en los que he trabajado.</p>
+      <div class="projects">
+        <article class="project-card reveal">
+          <div class="project-card__header">
+            <span class="project-card__icon">🌐</span>
+            <div class="project-card__links">
+              <a href="https://github.com/LaloAR-27/portafolio" target="_blank" rel="noopener" aria-label="Repositorio" title="Ver código">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Portafolio personal</h3>
+          <p>
+            Este mismo sitio web: un portafolio tipo CV construido desde cero con
+            HTML, CSS y JavaScript puro, con diseño responsive y animaciones.
+          </p>
+          <div class="project-card__tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-card__header">
+            <span class="project-card__icon">📦</span>
+            <div class="project-card__links">
+              <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener" aria-label="Repositorio" title="Ver código">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Sistema de gestión de inventario</h3>
+          <p>
+            Aplicación de consola para gestionar productos, stock y reportes,
+            desarrollada como proyecto académico aplicando programación orientada a objetos.
+          </p>
+          <div class="project-card__tags">
+            <span>Java</span><span>POO</span><span>MySQL</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-card__header">
+            <span class="project-card__icon">🤖</span>
+            <div class="project-card__links">
+              <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener" aria-label="Repositorio" title="Ver código">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Scripts de automatización</h3>
+          <p>
+            Colección de scripts en Python para automatizar tareas repetitivas:
+            organización de archivos, procesamiento de datos y más.
+          </p>
+          <div class="project-card__tags">
+            <span>Python</span><span>Automatización</span>
+          </div>
+        </article>
+      </div>
+      <p class="projects__more reveal">
+        ¿Quieres ver más? Visita mi
+        <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener">GitHub</a> 🚀
+      </p>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <section class="section container" id="contacto">
+      <h2 class="section__title reveal"><span class="section__number">05.</span> Contacto</h2>
+      <div class="contact reveal">
+        <h3 class="contact__headline">¿Hablamos? <span class="gradient-text">Estoy disponible</span></h3>
+        <p class="contact__text">
+          Si tienes una <strong>vacante, práctica profesional o proyecto</strong> en el que
+          pueda aportar, no dudes en escribirme. Respondo lo antes posible.
+        </p>
+        <form class="contact__form" id="contactForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntame sobre tu proyecto u oportunidad..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Enviar mensaje ✉️</button>
+        </form>
+        <p class="contact__direct">
+          O escríbeme directo a
+          <a href="mailto:lalosmile27@gmail.com">lalosmile27@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Eduardo Andias — Hecho con 💙 y mucho café</p>
+      <div class="footer__social">
+        <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+        <a href="mailto:lalosmile27@gmail.com" aria-label="Email">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Botón subir ===== -->
+  <button class="scroll-top" id="scrollTop" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
