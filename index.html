@@ -1,17 +1,78 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eduardo Andias — Portafolio | Ingeniería en Informática</title>
-  <meta name="description" content="Portafolio de Eduardo Andias, estudiante de Ingeniería en Informática en INACAP, en búsqueda de práctica profesional y oportunidades laborales en TI.">
+  <title>Eduardo Andias — Desarrollador Junior y Ciberseguridad | Portafolio</title>
+  <meta name="description" content="Portafolio de Eduardo Andias, estudiante de Ingeniería en Informática en INACAP (Chile). Desarrollo de software y ciberseguridad. Busco práctica profesional o primer empleo en TI, presencial o remoto.">
+  <meta name="author" content="Eduardo Andias">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0e1a">
+  <link rel="canonical" href="https://portafolio-black-ten-94.vercel.app/">
+
+  <!-- ===== Previsualización al compartir (LinkedIn, WhatsApp, X) ===== -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Portafolio de Eduardo Andias">
+  <meta property="og:url" content="https://portafolio-black-ten-94.vercel.app/">
+  <meta property="og:title" content="Eduardo Andias — Desarrollador Junior y Ciberseguridad">
+  <meta property="og:description" content="Estudiante de Ingeniería en Informática en INACAP. Busco práctica profesional o primer empleo en TI, en Chile o remoto. Disponibilidad inmediata.">
+  <meta property="og:image" content="https://portafolio-black-ten-94.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eduardo Andias — Desarrollador Junior y Ciberseguridad">
+  <meta property="profile:first_name" content="Eduardo">
+  <meta property="profile:last_name" content="Andias">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eduardo Andias — Desarrollador Junior y Ciberseguridad">
+  <meta name="twitter:description" content="Estudiante de Ingeniería en Informática en INACAP. Busco práctica profesional o primer empleo en TI, en Chile o remoto.">
+  <meta name="twitter:image" content="https://portafolio-black-ten-94.vercel.app/assets/og-image.jpg">
+
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>👨‍💻</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="assets/perfil.webp" type="image/webp">
+
+  <!--
+    Marca la página como "con JS" para activar preloader y animaciones.
+    Si main.js nunca arranca (error de red, bloqueo), el watchdog revierte
+    a modo sin JS a los 5 s para que el contenido nunca quede invisible.
+  -->
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    setTimeout(function () {
+      if (!window.__portfolioReady) {
+        document.documentElement.classList.replace('js', 'no-js');
+        document.body && document.body.classList.remove('loading');
+      }
+    }, 5000);
+  </script>
+
+  <!-- ===== Datos estructurados para buscadores ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Eduardo Andias",
+    "url": "https://portafolio-black-ten-94.vercel.app/",
+    "image": "https://portafolio-black-ten-94.vercel.app/assets/perfil.jpg",
+    "email": "mailto:lalosmile27@gmail.com",
+    "jobTitle": "Desarrollador de software junior",
+    "description": "Estudiante de Ingeniería en Informática en INACAP, orientado a desarrollo de software y ciberseguridad. En búsqueda de práctica profesional o primer empleo en TI.",
+    "address": { "@type": "PostalAddress", "addressCountry": "CL" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "INACAP — Universidad Tecnológica de Chile" },
+    "knowsLanguage": ["es"],
+    "knowsAbout": ["Desarrollo de software", "Ciberseguridad", "Python", "Java", "JavaScript", "SQL", "Linux"],
+    "seeks": { "@type": "Demand", "name": "Práctica profesional o empleo junior en TI" },
+    "sameAs": ["https://github.com/LaloAR-27"]
+  }
+  </script>
 </head>
 <body class="loading">
+
+  <a href="#inicio" class="skip-link">Saltar al contenido</a>
 
   <!-- ===== Pantalla de carga ===== -->
   <div class="preloader" id="preloader">
@@ -27,6 +88,7 @@
         <span id="preloaderPercent">0%</span>
         <span id="preloaderHint" hidden>Haz clic para entrar</span>
       </p>
+      <button class="preloader__skip" id="preloaderSkip" type="button">Saltar intro</button>
     </div>
   </div>
 
@@ -40,7 +102,7 @@
 
   <!-- ===== Navbar ===== -->
   <header class="navbar" id="navbar">
-    <nav class="navbar__inner container">
+    <nav class="navbar__inner container" aria-label="Navegación principal">
       <a href="#inicio" class="navbar__logo"><span class="logo-e">E</span><span class="logo-a">A</span><span class="logo-dot">.</span></a>
       <ul class="navbar__links" id="navLinks">
         <li><a href="#inicio" class="nav-link active">Inicio</a></li>
@@ -50,13 +112,13 @@
         <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
         <li><a href="#contacto" class="nav-link">Contacto</a></li>
       </ul>
-      <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú">
+      <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <!-- ===== Hero ===== -->
     <section class="hero container" id="inicio">
       <div class="hero__content">
@@ -64,36 +126,53 @@
         <p class="hero__greeting reveal">👋 Hola, mi nombre es</p>
         <h1 class="hero__name reveal">Eduardo <span class="gradient-text">Andias</span></h1>
         <h2 class="hero__role reveal">
-          <span id="typed"></span><span class="cursor">|</span>
+          <span id="typed">Estudiante de Ingeniería en Informática</span><span class="cursor" aria-hidden="true">|</span>
         </h2>
+        <p class="hero__meta reveal">
+          <span class="hero__meta-item">📍 Chile</span>
+          <span class="hero__meta-item">💼 Presencial o remoto</span>
+          <span class="hero__meta-item">⚡ Disponibilidad inmediata</span>
+        </p>
         <p class="hero__desc reveal">
-          Estudiante de <strong>Ingeniería en Informática</strong> en INACAP, apasionado por
-          la tecnología y el desarrollo de software. Busco activamente
-          <strong>práctica profesional o mi primera oportunidad laboral</strong> en TI,
-          con disponibilidad inmediata y muchas ganas de aportar.
+          Estudiante de <strong>Ingeniería en Informática</strong> en INACAP, orientado al
+          <strong>desarrollo de software</strong> y a la <strong>ciberseguridad</strong>.
+          Busco activamente <strong>práctica profesional o mi primera oportunidad laboral</strong> en TI,
+          con muchas ganas de aportar desde el primer día.
         </p>
         <div class="hero__actions reveal">
           <a href="#contacto" class="btn btn--primary">Contáctame</a>
           <a href="#proyectos" class="btn btn--outline">Ver proyectos</a>
+          <!--
+            BOTÓN DE CV: descomenta esta línea cuando copies tu CV en
+            assets/CV-Eduardo-Andias.pdf (usa exactamente ese nombre).
+            <a href="assets/CV-Eduardo-Andias.pdf" class="btn btn--ghost" download>⬇ Descargar CV</a>
+          -->
         </div>
         <div class="hero__social reveal">
           <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           </a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-          </a>
-          <a href="mailto:lalosmile27@gmail.com" aria-label="Email" title="Email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg>
+          <!--
+            LINKEDIN: cuando crees tu perfil, descomenta y reemplaza TU-PERFIL por tu URL real.
+            Recuerda añadirla también en el footer y en el bloque "sameAs" del JSON-LD del <head>.
+            <a href="https://www.linkedin.com/in/TU-PERFIL/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+          -->
+          <a href="mailto:lalosmile27@gmail.com" aria-label="Enviar email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg>
           </a>
         </div>
       </div>
       <div class="hero__photo">
         <div class="hero__photo-ring"></div>
-        <img src="assets/perfil.jpg" alt="Foto de Eduardo Andias" loading="eager">
+        <picture>
+          <source srcset="assets/perfil.webp" type="image/webp">
+          <img src="assets/perfil.jpg" alt="Retrato de Eduardo Andias" width="660" height="660" loading="eager" fetchpriority="high" decoding="async">
+        </picture>
       </div>
-      <a href="#sobre-mi" class="hero__scroll" aria-label="Bajar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+      <a href="#sobre-mi" class="hero__scroll" aria-label="Ir a la sección Sobre mí">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
       </a>
     </section>
 
@@ -105,7 +184,7 @@
           <p>
             Soy <strong>Eduardo Andias</strong>, estudiante de <strong>Ingeniería en Informática</strong>.
             Me apasiona el mundo del desarrollo de software: desde construir aplicaciones web
-            hasta entender cómo funcionan los sistemas por dentro.
+            hasta entender cómo funcionan los sistemas por dentro y cómo protegerlos.
           </p>
           <p>
             Me considero una persona curiosa, autodidacta y con muchas ganas de aprender.
@@ -115,22 +194,22 @@
           <p>
             Actualmente estoy en <strong>búsqueda activa de empleo</strong>: práctica profesional,
             puesto junior o proyectos donde pueda aportar valor desde el primer día y seguir
-            creciendo como desarrollador. <strong>Disponibilidad inmediata</strong>, en modalidad
+            creciendo. <strong>Disponibilidad inmediata</strong>, en modalidad
             presencial o remota.
           </p>
         </div>
         <div class="about__stats">
           <div class="stat-card reveal">
-            <span class="stat-card__number" data-count="10">0</span><span class="stat-card__plus">+</span>
-            <p>Tecnologías aprendidas</p>
+            <span class="stat-card__number" data-count="12">12</span><span class="stat-card__plus">+</span>
+            <p>Tecnologías en mi stack</p>
           </div>
           <div class="stat-card reveal">
-            <span class="stat-card__number" data-count="5">0</span><span class="stat-card__plus">+</span>
-            <p>Proyectos académicos</p>
+            <span class="stat-card__number" data-count="5">5</span><span class="stat-card__plus">+</span>
+            <p>Proyectos desarrollados</p>
           </div>
           <div class="stat-card reveal">
-            <span class="stat-card__number" data-count="100">0</span><span class="stat-card__plus">%</span>
-            <p>Ganas de aprender</p>
+            <span class="stat-card__number" data-count="2">2</span><span class="stat-card__plus">+</span>
+            <p>Años de formación en TI</p>
           </div>
         </div>
       </div>
@@ -142,40 +221,51 @@
       <div class="skills">
         <div class="skill-group reveal">
           <h3>💻 Lenguajes</h3>
-          <div class="chips">
-            <span class="chip"><img src="assets/icons/python.svg" alt="">Python</span>
-            <span class="chip"><img src="assets/icons/java.svg" alt="">Java</span>
-            <span class="chip"><img src="assets/icons/cpp.svg" alt="">C++</span>
-            <span class="chip"><img src="assets/icons/javascript.svg" alt="">JavaScript</span>
-            <span class="chip"><img src="assets/icons/sql.svg" alt="">SQL</span>
-          </div>
+          <ul class="chips">
+            <li class="chip"><img src="assets/icons/python.svg" alt="" width="18" height="18">Python</li>
+            <li class="chip"><img src="assets/icons/java.svg" alt="" width="18" height="18">Java</li>
+            <li class="chip"><img src="assets/icons/cpp.svg" alt="" width="18" height="18">C++</li>
+            <li class="chip"><img src="assets/icons/javascript.svg" alt="" width="18" height="18">JavaScript</li>
+            <li class="chip"><img src="assets/icons/sql.svg" alt="" width="18" height="18">SQL</li>
+          </ul>
         </div>
         <div class="skill-group reveal">
           <h3>🌐 Desarrollo Web</h3>
-          <div class="chips">
-            <span class="chip"><img src="assets/icons/html5.svg" alt="">HTML5</span>
-            <span class="chip"><img src="assets/icons/css3.svg" alt="">CSS3</span>
-            <span class="chip"><img src="assets/icons/javascript.svg" alt="">JavaScript</span>
-            <span class="chip">📱 Responsive Design</span>
-          </div>
+          <ul class="chips">
+            <li class="chip"><img src="assets/icons/html5.svg" alt="" width="18" height="18">HTML5</li>
+            <li class="chip"><img src="assets/icons/css3.svg" alt="" width="18" height="18">CSS3</li>
+            <li class="chip"><img src="assets/icons/javascript.svg" alt="" width="18" height="18">JavaScript</li>
+            <li class="chip">📱 Responsive Design</li>
+            <li class="chip">♿ Accesibilidad web</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>🛡️ Ciberseguridad</h3>
+          <ul class="chips">
+            <li class="chip">🌐 Fundamentos de redes</li>
+            <li class="chip"><img src="assets/icons/linux.svg" alt="" width="18" height="18">Linux &amp; terminal</li>
+            <li class="chip">📋 OWASP Top 10</li>
+            <li class="chip">🔍 Nmap &amp; Wireshark</li>
+            <li class="chip">🔐 Buenas prácticas de seguridad</li>
+          </ul>
         </div>
         <div class="skill-group reveal">
           <h3>🛠️ Herramientas</h3>
-          <div class="chips">
-            <span class="chip"><img src="assets/icons/git.svg" alt="">Git &amp; GitHub</span>
-            <span class="chip"><img src="assets/icons/vscode.svg" alt="">VS Code</span>
-            <span class="chip"><img src="assets/icons/linux.svg" alt="">Linux</span>
-            <span class="chip"><img src="assets/icons/mysql.svg" alt="">MySQL</span>
-          </div>
+          <ul class="chips">
+            <li class="chip"><img src="assets/icons/git.svg" alt="" width="18" height="18">Git &amp; GitHub</li>
+            <li class="chip"><img src="assets/icons/vscode.svg" alt="" width="18" height="18">VS Code</li>
+            <li class="chip"><img src="assets/icons/mysql.svg" alt="" width="18" height="18">MySQL</li>
+            <li class="chip">🖥️ Máquinas virtuales</li>
+          </ul>
         </div>
         <div class="skill-group reveal">
           <h3>🤝 Habilidades blandas</h3>
-          <div class="chips">
-            <span class="chip">🤝 Trabajo en equipo</span>
-            <span class="chip">🧩 Resolución de problemas</span>
-            <span class="chip">📚 Autodidacta</span>
-            <span class="chip">💬 Comunicación</span>
-          </div>
+          <ul class="chips">
+            <li class="chip">🤝 Trabajo en equipo</li>
+            <li class="chip">🧩 Resolución de problemas</li>
+            <li class="chip">📚 Autodidacta</li>
+            <li class="chip">💬 Comunicación</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -187,7 +277,7 @@
         <div class="timeline__item reveal">
           <div class="timeline__dot"></div>
           <div class="timeline__card">
-            <img class="timeline__logo" src="assets/inacap.png" alt="Logo de INACAP">
+            <img class="timeline__logo" src="assets/inacap.png" alt="Logo de INACAP" width="160" height="60" loading="lazy" decoding="async">
             <span class="timeline__date">Actualidad</span>
             <h3>Ingeniería en Informática</h3>
             <p class="timeline__place">INACAP — Universidad Tecnológica de Chile</p>
@@ -204,8 +294,8 @@
             <h3>Cursos y certificaciones</h3>
             <p class="timeline__place">Plataformas online</p>
             <p>
-              Cursos de desarrollo web, programación y tecnologías
-              complementarias para reforzar la formación universitaria.
+              Cursos de desarrollo web, programación y fundamentos de ciberseguridad
+              para reforzar la formación universitaria.
             </p>
           </div>
         </div>
@@ -228,60 +318,91 @@
       <div class="projects">
         <article class="project-card reveal">
           <div class="project-card__header">
-            <span class="project-card__icon">🌐</span>
+            <span class="project-card__icon" aria-hidden="true">🌐</span>
             <div class="project-card__links">
-              <a href="https://github.com/LaloAR-27/portafolio" target="_blank" rel="noopener" aria-label="Repositorio" title="Ver código">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <a href="https://github.com/LaloAR-27/portafolio" target="_blank" rel="noopener" aria-label="Código de Portafolio personal en GitHub" title="Ver código">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+              <a href="https://portafolio-black-ten-94.vercel.app/" target="_blank" rel="noopener" aria-label="Demo en vivo de Portafolio personal" title="Ver demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
               </a>
             </div>
           </div>
           <h3>Portafolio personal</h3>
           <p>
-            Este mismo sitio web: un portafolio tipo CV construido desde cero con
-            HTML, CSS y JavaScript puro, con diseño responsive y animaciones.
+            Este mismo sitio: portafolio tipo CV construido desde cero con HTML, CSS y
+            JavaScript puro. Responsive, accesible por teclado, optimizado para SEO
+            y funcional incluso con JavaScript deshabilitado.
           </p>
-          <div class="project-card__tags">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
+          <ul class="project-card__tags">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Accesibilidad</li><li>SEO</li>
+          </ul>
         </article>
 
         <article class="project-card reveal">
           <div class="project-card__header">
-            <span class="project-card__icon">📦</span>
+            <span class="project-card__icon" aria-hidden="true">📦</span>
             <div class="project-card__links">
-              <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener" aria-label="Repositorio" title="Ver código">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <!-- Reemplaza SISTEMA-INVENTARIO por el nombre real de tu repositorio -->
+              <a href="https://github.com/LaloAR-27?tab=repositories" target="_blank" rel="noopener" aria-label="Repositorios de GitHub de Eduardo Andias" title="Ver código">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
               </a>
             </div>
           </div>
           <h3>Sistema de gestión de inventario</h3>
           <p>
             Aplicación de consola para gestionar productos, stock y reportes,
-            desarrollada como proyecto académico aplicando programación orientada a objetos.
+            desarrollada como proyecto académico aplicando programación orientada a objetos
+            y persistencia en base de datos.
           </p>
-          <div class="project-card__tags">
-            <span>Java</span><span>POO</span><span>MySQL</span>
-          </div>
+          <ul class="project-card__tags">
+            <li>Java</li><li>POO</li><li>MySQL</li>
+          </ul>
         </article>
 
         <article class="project-card reveal">
           <div class="project-card__header">
-            <span class="project-card__icon">🤖</span>
+            <span class="project-card__icon" aria-hidden="true">🤖</span>
             <div class="project-card__links">
-              <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener" aria-label="Repositorio" title="Ver código">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <!-- Reemplaza por la URL del repositorio de tus scripts -->
+              <a href="https://github.com/LaloAR-27?tab=repositories" target="_blank" rel="noopener" aria-label="Repositorios de GitHub de Eduardo Andias" title="Ver código">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
               </a>
             </div>
           </div>
           <h3>Scripts de automatización</h3>
           <p>
             Colección de scripts en Python para automatizar tareas repetitivas:
-            organización de archivos, procesamiento de datos y más.
+            organización de archivos, procesamiento de datos y generación de reportes.
           </p>
-          <div class="project-card__tags">
-            <span>Python</span><span>Automatización</span>
-          </div>
+          <ul class="project-card__tags">
+            <li>Python</li><li>Automatización</li>
+          </ul>
         </article>
+
+        <!--
+          PLANTILLA para tu próximo proyecto (ideal: uno de ciberseguridad).
+          Copia este bloque, quita los comentarios y rellena tus datos.
+
+        <article class="project-card reveal">
+          <div class="project-card__header">
+            <span class="project-card__icon" aria-hidden="true">🛡️</span>
+            <div class="project-card__links">
+              <a href="URL-DEL-REPO" target="_blank" rel="noopener" aria-label="Código en GitHub" title="Ver código">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+              <a href="URL-DEL-DEMO" target="_blank" rel="noopener" aria-label="Demo en vivo" title="Ver demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Título del proyecto</h3>
+          <p>Qué problema resuelve, qué construiste y qué aprendiste.</p>
+          <ul class="project-card__tags">
+            <li>Tecnología</li><li>Tecnología</li>
+          </ul>
+        </article>
+        -->
       </div>
       <p class="projects__more reveal">
         ¿Quieres ver más? Visita mi
@@ -298,22 +419,34 @@
           Si tienes una <strong>vacante, práctica profesional o proyecto</strong> en el que
           pueda aportar, no dudes en escribirme. Respondo lo antes posible.
         </p>
-        <form class="contact__form" id="contactForm">
+        <!--
+          El destino (action) y la clave los inyecta js/main.js solo si has
+          configurado WEB3FORMS_KEY. Así, sin clave o sin JS, el formulario
+          nunca envía a un endpoint que devolvería error: queda el email
+          directo de más abajo, que siempre funciona.
+        -->
+        <form class="contact__form" id="contactForm" method="POST" novalidate>
+          <input type="hidden" name="subject" value="Nuevo contacto desde el portafolio">
+          <input type="hidden" name="from_name" value="Portafolio Eduardo Andias">
+          <!-- Trampa antispam: invisible para personas, tentadora para bots -->
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <div class="form-row">
             <div class="form-field">
               <label for="nombre">Nombre</label>
-              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
             </div>
             <div class="form-field">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" required>
             </div>
           </div>
           <div class="form-field">
             <label for="mensaje">Mensaje</label>
             <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntame sobre tu proyecto u oportunidad..." required></textarea>
           </div>
-          <button type="submit" class="btn btn--primary btn--full">Enviar mensaje ✉️</button>
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">Enviar mensaje ✉️</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
         <p class="contact__direct">
           O escríbeme directo a
@@ -326,20 +459,22 @@
   <!-- ===== Footer ===== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© <span id="year"></span> Eduardo Andias — Hecho con 💙 y mucho café</p>
-      <div class="footer__social">
-        <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
-        <a href="mailto:lalosmile27@gmail.com" aria-label="Email">Email</a>
-      </div>
+      <p>© <span id="year">2026</span> Eduardo Andias — Hecho con 💙 y mucho café</p>
+      <nav class="footer__social" aria-label="Enlaces de contacto">
+        <a href="https://github.com/LaloAR-27" target="_blank" rel="noopener">GitHub</a>
+        <!-- LINKEDIN: descomenta cuando tengas tu perfil
+        <a href="https://www.linkedin.com/in/TU-PERFIL/" target="_blank" rel="noopener">LinkedIn</a>
+        -->
+        <a href="mailto:lalosmile27@gmail.com">Email</a>
+      </nav>
     </div>
   </footer>
 
   <!-- ===== Botón subir ===== -->
   <button class="scroll-top" id="scrollTop" aria-label="Volver arriba">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
   </button>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

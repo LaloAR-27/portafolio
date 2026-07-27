@@ -1,4 +1,4 @@
-# Fotos originales sin procesar (la web usa assets/perfil.jpg)
+# Fotos originales sin procesar (la web usa assets/perfil.jpg y perfil.webp)
 IMG_*.jpg
 
 # Archivos temporales
@@ -6,7 +6,15 @@ _*.png
 _*.html
 *.tmp
 
+# Dependencias (el sitio no las necesita; solo scripts de tools/)
+node_modules/
+
 # Sistema
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Claves / secretos: NUNCA subir
+.env
+*.env
+tools/.env
